@@ -3,6 +3,10 @@ import time
 from twitchio.ext import commands
 
 from utils.storage import get_user, update_user
+from utils.drops import give_item
+from utils.items import get_item
+from utils.gamble import roll_reward, MIN_GAMBLE
+
 
 # Economy constants
 DAILY_REWARD = 100
@@ -58,6 +62,66 @@ class Economy(commands.Cog):
             f"🌙 The night blesses {ctx.author.name}...\n"
             f"✨ +{DAILY_REWARD} Nyxium!"
         )
+
+    @commands.command()
+    async def gamble(self, ctx, amount: int):
+        """Gamble Nyxium for either items or more Nyxium."""
+
+        profile = get_user(ctx.author.name)
+
+        if amount < MIN_GAMBLE:
+            await ctx.send(
+                f"🌑 The minimum offering is ✨ {MIN_GAMBLE} Nyxium."
+            )
+            return
+
+        if amount % MIN_GAMBLE != 0:
+            await ctx.send(
+                f"🌑 The Moon Goddess accepts offerings only in multiples of {MIN_GAMBLE} Nyxium."
+            )
+            return
+
+        if profile["nyxium"] < amount:
+            await ctx.send(
+                "🌑 You do not possess enough Nyxium."
+            )
+            return
+
+        # Deduct wager
+        profile["nyxium"] -= amount
+
+        reward = roll_reward(amount)
+
+        if reward["type"] == "item":
+            item_id = reward["item_id"]
+
+            give_item(ctx.author.name, item_id)
+
+            item = get_item(item_id)
+
+            update_user(ctx.author.name, profile)
+
+            await ctx.send(
+                f"🌙 {ctx.author.name} offered ✨{amount} Nyxium and received "
+                f"{item['emoji']} {item['name']} [{item['rarity']}]!"
+            )
+
+            return
+
+        nyxium = reward["amount"]
+
+        profile["nyxium"] += nyxium
+
+        update_user(ctx.author.name, profile)
+
+        if nyxium == 0:
+            await ctx.send(
+                f"🌑 {ctx.author.name} offered ✨{amount} Nyxium, but the night remained silent..."
+            )
+        else:
+            await ctx.send(
+                f"🌙 {ctx.author.name} offered ✨{amount} Nyxium and received ✨{nyxium} Nyxium!"
+            )
 
 
 def prepare(bot):
