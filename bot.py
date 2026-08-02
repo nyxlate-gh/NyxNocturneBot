@@ -46,5 +46,6 @@ bot = NocturneBot()
 bot.load_module("commands.inventory")
 bot.load_module("commands.items")
 bot.load_module("commands.economy")
+bot.load_module("commands.admin")
 
 bot.run()
