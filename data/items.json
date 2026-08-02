@@ -4,7 +4,10 @@
         "emoji": "🪶",
         "rarity": "Common",
         "description": "A feather carried by the midnight wind.",
-        "weight": 50
+        "weight": 50,
+        "value": 75,
+        "sellable": true,
+        "buyable": true
     },
 
     "ancient_wood": {
@@ -12,7 +15,10 @@
         "emoji": "🪵",
         "rarity": "Common",
         "description": "Wood from trees older than memory.",
-        "weight": 50
+        "weight": 50,
+        "value": 75,
+        "sellable": true,
+        "buyable": true
     },
 
     "moon_dust": {
@@ -20,7 +26,10 @@
         "emoji": "🌙",
         "rarity": "Rare",
         "description": "Dust that glimmers beneath the moon.",
-        "weight": 10
+        "weight": 10,
+        "value": 300,
+        "sellable": true,
+        "buyable": false
     },
 
     "night_bloom": {
@@ -28,7 +37,10 @@
         "emoji": "🌸",
         "rarity": "Rare",
         "description": "A flower that only blossoms beneath moonlight.",
-        "weight": 10
+        "weight": 10,
+        "value": 300,
+        "sellable": true,
+        "buyable": false
     },
 
     "dream_moth_wing": {
@@ -36,7 +48,10 @@
         "emoji": "🦋",
         "rarity": "Rare",
         "description": "Soft wings that shimmer like distant stars.",
-        "weight": 10
+        "weight": 10,
+        "value": 350,
+        "sellable": true,
+        "buyable": false
     },
 
     "forgotten_candle": {
@@ -44,7 +59,10 @@
         "emoji": "🕯️",
         "rarity": "Uncommon",
         "description": "Its flame never seems to go out.",
-        "weight": 25
+        "weight": 25,
+        "value": 150,
+        "sellable": true,
+        "buyable": true
     },
 
     "lunar_fang": {
@@ -52,7 +70,10 @@
         "emoji": "🐺",
         "rarity": "Epic",
         "description": "A fang from a beast that hunts beneath the full moon.",
-        "weight": 4
+        "weight": 4,
+        "value": 750,
+        "sellable": false,
+        "buyable": false
     },
 
     "eclipse_shard": {
@@ -60,7 +81,10 @@
         "emoji": "🌑",
         "rarity": "Legendary",
         "description": "A fragment left behind when the sun and moon embraced.",
-        "weight": 1
+        "weight": 1,
+        "value": 2000,
+        "sellable": false,
+        "buyable": false
     },
 
     "starlit_thread": {
@@ -68,7 +92,10 @@
         "emoji": "🧵",
         "rarity": "Uncommon",
         "description": "Thread spun from fragments of constellations.",
-        "weight": 25
+        "weight": 25,
+        "value": 150,
+        "sellable": true,
+        "buyable": true
     },
 
     "echo_crystal": {
@@ -76,6 +103,9 @@
         "emoji": "💎",
         "rarity": "Epic",
         "description": "A crystal that remembers every whisper it hears.",
-        "weight": 4
+        "weight": 4,
+        "value": 850,
+        "sellable": false,
+        "buyable": false
     }
 }
