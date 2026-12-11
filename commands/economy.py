@@ -1,3 +1,4 @@
+import profile
 import time
 
 from twitchio.ext import commands
@@ -96,6 +97,9 @@ class Economy(commands.Cog):
             item_id = reward["item_id"]
 
             give_item(ctx.author.name, item_id)
+
+            # Reload the profile because give_item() already updated the inventory
+            profile = get_user(ctx.author.name)
 
             item = get_item(item_id)
 
